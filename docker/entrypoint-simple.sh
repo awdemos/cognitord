@@ -22,7 +22,7 @@ if [ ! -f "$CONFIG_FILE" ]; then
   "anthropic": {
     "api_key": "$API_KEY",
     "base_url": "https://api.anthropic.com",
-    "model": "claude-3-sonnet-20240229",
+    "model": "assistant-model-sonnet-20240229",
     "max_tokens": 1000,
     "temperature": 0.7,
     "timeout_seconds": 30

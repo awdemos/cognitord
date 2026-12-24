@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Incrementally update agent context files based on new feature plan
-# Supports: CLAUDE.md, GEMINI.md, and .github/copilot-instructions.md
+# Supports: ASSISTANT.md, GEMINI.md, and .github/copilot-instructions.md
 # O(1) operation - only reads current context file and new plan.md
 
 set -e
@@ -11,7 +11,7 @@ FEATURE_DIR="$REPO_ROOT/specs/$CURRENT_BRANCH"
 NEW_PLAN="$FEATURE_DIR/plan.md"
 
 # Determine which agent context files to update
-CLAUDE_FILE="$REPO_ROOT/CLAUDE.md"
+ASSISTANT_FILE="$REPO_ROOT/ASSISTANT.md"
 GEMINI_FILE="$REPO_ROOT/GEMINI.md"
 COPILOT_FILE="$REPO_ROOT/.github/copilot-instructions.md"
 
@@ -188,8 +188,8 @@ EOF
 
 # Update files based on argument or detect existing files
 case "$AGENT_TYPE" in
-    "claude")
-        update_agent_file "$CLAUDE_FILE" "Claude Code"
+    "assistant")
+        update_agent_file "$ASSISTANT_FILE" "Assistant Code"
         ;;
     "gemini") 
         update_agent_file "$GEMINI_FILE" "Gemini CLI"
@@ -199,18 +199,18 @@ case "$AGENT_TYPE" in
         ;;
     "")
         # Update all existing files
-        [ -f "$CLAUDE_FILE" ] && update_agent_file "$CLAUDE_FILE" "Claude Code"
+        [ -f "$ASSISTANT_FILE" ] && update_agent_file "$ASSISTANT_FILE" "Assistant Code"
         [ -f "$GEMINI_FILE" ] && update_agent_file "$GEMINI_FILE" "Gemini CLI" 
         [ -f "$COPILOT_FILE" ] && update_agent_file "$COPILOT_FILE" "GitHub Copilot"
         
         # If no files exist, create based on current directory or ask user
-        if [ ! -f "$CLAUDE_FILE" ] && [ ! -f "$GEMINI_FILE" ] && [ ! -f "$COPILOT_FILE" ]; then
-            echo "No agent context files found. Creating Claude Code context file by default."
-            update_agent_file "$CLAUDE_FILE" "Claude Code"
+        if [ ! -f "$ASSISTANT_FILE" ] && [ ! -f "$GEMINI_FILE" ] && [ ! -f "$COPILOT_FILE" ]; then
+            echo "No agent context files found. Creating Assistant Code context file by default."
+            update_agent_file "$ASSISTANT_FILE" "Assistant Code"
         fi
         ;;
     *)
-        echo "ERROR: Unknown agent type '$AGENT_TYPE'. Use: claude, gemini, copilot, or leave empty for all."
+        echo "ERROR: Unknown agent type '$AGENT_TYPE'. Use: assistant, gemini, copilot, or leave empty for all."
         exit 1
         ;;
 esac
@@ -227,8 +227,8 @@ if [ ! -z "$NEW_DB" ] && [ "$NEW_DB" != "N/A" ]; then
 fi
 
 echo ""
-echo "Usage: $0 [claude|gemini|copilot]"
+echo "Usage: $0 [assistant|gemini|copilot]"
 echo "  - No argument: Update all existing agent context files"
-echo "  - claude: Update only CLAUDE.md"
+echo "  - assistant: Update only ASSISTANT.md"
 echo "  - gemini: Update only GEMINI.md" 
 echo "  - copilot: Update only .github/copilot-instructions.md"
