@@ -36,7 +36,7 @@ test_config_validation() {
   "anthropic": {
     "api_key": "sk-test-key",
     "base_url": "https://api.anthropic.com",
-    "model": "claude-3-sonnet-20240229",
+    "model": "assistant-model-sonnet-20240229",
     "max_tokens": 1000,
     "temperature": 0.7
   },
@@ -71,7 +71,7 @@ test_daemon_start() {
   "anthropic": {
     "api_key": "sk-test-key",
     "base_url": "https://api.anthropic.com",
-    "model": "claude-3-sonnet-20240229",
+    "model": "assistant-model-sonnet-20240229",
     "max_tokens": 1000,
     "temperature": 0.7
   },
@@ -123,7 +123,7 @@ test_interactive_mode() {
   "anthropic": {
     "api_key": "sk-test-key",
     "base_url": "https://api.anthropic.com",
-    "model": "claude-3-sonnet-20240229",
+    "model": "assistant-model-sonnet-20240229",
     "max_tokens": 1000,
     "temperature": 0.7
   },

@@ -15,7 +15,7 @@ fn create_test_config() -> NamedTempFile {
         "anthropic": {
             "api_key": "sk-test-key-12345",
             "base_url": "https://api.anthropic.com",
-            "model": "claude-3-opus-20240229",
+    "model": "assistant-model-opus-20240229",
             "max_tokens": 4096,
             "temperature": 0.7,
             "timeout_seconds": 30
@@ -75,7 +75,7 @@ fn test_invalid_api_key_format() {
         "anthropic": {
             "api_key": "invalid-key-without-sk-prefix",
             "base_url": "https://api.anthropic.com",
-            "model": "claude-3-opus-20240229",
+    "model": "assistant-model-opus-20240229",
             "max_tokens": 4096,
             "temperature": 0.7,
             "timeout_seconds": 30
@@ -121,7 +121,7 @@ fn test_invalid_base_url() {
         "anthropic": {
             "api_key": "sk-test-key-12345",
             "base_url": "not-a-valid-url",
-            "model": "claude-3-opus-20240229",
+    "model": "assistant-model-opus-20240229",
             "max_tokens": 4096,
             "temperature": 0.7,
             "timeout_seconds": 30
@@ -167,7 +167,7 @@ fn test_zero_timeout() {
         "anthropic": {
             "api_key": "sk-test-key-12345",
             "base_url": "https://api.anthropic.com",
-            "model": "claude-3-opus-20240229",
+    "model": "assistant-model-opus-20240229",
             "max_tokens": 4096,
             "temperature": 0.7,
             "timeout_seconds": 0

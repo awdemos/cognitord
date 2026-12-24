@@ -29,14 +29,14 @@ The binary is written to `target/release/cognitord`.
 
 ## Configuration
 
-The daemon reads a JSON config file. The original documentation names `/etc/cognitord/config.json` for the systemd service and `~/.claude.settings.json` for command line use; check `systemd/cognitord.service` and `src/main.rs` to confirm which path the build you have actually uses before relying on it.
+The daemon reads a JSON config file. The original documentation names `/etc/cognitord/config.json` for the systemd service and `~/.assistant.settings.json` for command line use; check `systemd/cognitord.service` and `src/main.rs` to confirm which path the build you have actually uses before relying on it.
 
 ```json
 {
   "anthropic": {
     "api_key": "your-api-key",
     "base_url": "https://api.anthropic.com",
-    "model": "claude-3-sonnet-20240229",
+    "model": "assistant-model-sonnet-20240229",
     "max_tokens": 1000,
     "temperature": 0.7,
     "timeout_seconds": 30
