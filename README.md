@@ -1,12 +1,5 @@
 # Cognitord
 
-<!-- product-intro-video -->
-<a href="https://github.com/awdemos/cognitord/releases/download/intro-video/awdemos-cognitord-intro.mp4?v=3"><img src="https://github.com/awdemos/cognitord/releases/download/intro-video/awdemos-cognitord-preview.gif?v=3" alt="Cognitord intro video preview (click for full video with sound)" width="100%"></a>
-
-<p align="center"><a href="https://github.com/awdemos/cognitord/releases/download/intro-video/awdemos-cognitord-intro.mp4?v=3">Watch or download the intro video with sound (MP4)</a> | <a href="https://github.com/awdemos/cognitord/releases/download/intro-video/awdemos-cognitord-poster.jpg?v=3">Poster image</a></p>
-<!-- /product-intro-video -->
-
-
 Cognitord is a small Rust daemon (version 0.1.0) that reads JSON requests on stdin, forwards them to an Anthropic model endpoint, and writes JSON responses to stdout. It is designed to be run under systemd, where a socket unit hands the connection to the service.
 
 The project is early stage: the whole implementation currently lives in `src/main.rs`.
