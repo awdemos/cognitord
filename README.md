@@ -1,5 +1,7 @@
 # Cognitord
 
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/awdemos)
+
 Cognitord is a small Rust daemon (version 0.1.0) that reads JSON requests on stdin, forwards them to an Anthropic model endpoint, and writes JSON responses to stdout. It is designed to be run under systemd, where a socket unit hands the connection to the service.
 
 The project is early stage: the whole implementation currently lives in `src/main.rs`.
